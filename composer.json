@@ -11,11 +11,13 @@
         "laravel/reverb": "^1.11",
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^4.4",
-        "spatie/laravel-permission": "^8.3"
+        "spatie/laravel-permission": "^8.3",
+        "yajra/laravel-address": "*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
         "jason-guru/laravel-make-repository": "^1.0",
+        "laravel/boost": "*",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",
         "laravel/pint": "^1.27",

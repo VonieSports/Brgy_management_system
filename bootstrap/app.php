@@ -17,10 +17,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Added by EnvKit so shared (public) URLs keep the https scheme and
+        // public host. Trusts loopback only (the tunnel/Octane proxy); remove to opt out.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1', '::ffff:127.0.0.1']);
         $middleware->alias([
-            'admin'=> App/Http/Middleware/AdminMiddleware::class,
-            'employee' => App/Http/Middleware/EmployeeMiddleware::class,
-            'track_employee_status'  => App/Http/Middleware/TrackEmployeeStatusMiddleware::class,
+            'admin'=> AdminMiddleware::class,
+            'employee' => EmployeeMiddleware::class,
+            'track_employee_status'  => TrackEmployeeStatusMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

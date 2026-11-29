@@ -17,6 +17,7 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
+        "@aivangogh/ph-address": "^2026.2.3",
         "preline": "^4.2.0"
     }
 }

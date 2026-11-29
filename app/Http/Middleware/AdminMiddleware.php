@@ -16,9 +16,10 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(Auth::check() || Auth::user()->hasRole('admin')){
+        if(Auth::check() && Auth::user()->hasRole('admin')){
             return $next($request);
         }
+        
         abort(403, 'Unauthorized');
     }
 }
